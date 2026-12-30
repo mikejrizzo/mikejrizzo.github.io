@@ -1170,7 +1170,7 @@ https://templatemo.com/tm-596-electric-xtra
     <div class="main-container">
         <div class="page-header">
             <h1>Security Intelligence</h1>
-            <p>Operational Report // 2026-12-30 <span id="generated-at" data-generated-at="2026-12-30T21:15:46.037094+00:00">Generated 2026-12-30 21:15 UTC</span></p>
+            <p>Operational Report // 2026-12-30 <span id="generated-at" data-generated-at="2026-12-30T21:47:51.174065+00:00">Generated 2026-12-30 21:47 UTC</span></p>
         </div>
         <div class="intel-feed">
         <div style="position: relative; border: 1px solid #00B2FF; box-shadow: 0 0 24px rgba(0,178,255,0.3); padding: 2px;"><div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
@@ -1583,13 +1583,17 @@ https://templatemo.com/tm-596-electric-xtra
     <!--BRIEFING-WIDGET-->
     <style>
 
-        /* B1: past-reports calendar widget (panel z-index 1100) */
-        #briefing-widget-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1100; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; }
-        #briefing-widget-overlay.open { display: flex; }
-        #briefing-widget-panel { background: rgba(5, 5, 5, 0.97); border: 1px solid #00B2FF; box-shadow: 0 0 32px rgba(0, 178, 255, 0.25); padding: 20px; width: 340px; max-width: calc(100vw - 32px); font-family: 'Rajdhani', sans-serif; color: #ccc; }
-        .bw-titlebar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-        .bw-titlebar span { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: #00B2FF; text-transform: uppercase; letter-spacing: 2px; }
-        #bw-close { background: transparent; border: 1px solid #FF5E00; color: #FF5E00; cursor: pointer; padding: 2px 9px; font-family: 'Orbitron', sans-serif; font-size: 0.8rem; transition: 0.3s; }
+        /* shared briefing overlay chrome (panel z-index 1100) */
+        #briefing-widget-overlay, #sources-widget-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1100; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; }
+        #briefing-widget-overlay.open, #sources-widget-overlay.open { display: flex; }
+        #briefing-widget-panel, #sources-widget-panel { background: rgba(5, 5, 5, 0.97); border: 1px solid #00B2FF; box-shadow: 0 0 32px rgba(0, 178, 255, 0.25); padding: 20px; max-width: calc(100vw - 32px); font-family: 'Rajdhani', sans-serif; color: #ccc; }
+        .bw-titlebar, .sw-titlebar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .bw-titlebar span, .sw-titlebar span { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: #00B2FF; text-transform: uppercase; letter-spacing: 2px; }
+        #bw-close, #sources-close { background: transparent; border: 1px solid #FF5E00; color: #FF5E00; cursor: pointer; padding: 2px 9px; font-family: 'Orbitron', sans-serif; font-size: 0.8rem; transition: 0.3s; }
+
+
+        /* B1: past-reports calendar widget (panel-specific rules) */
+        #briefing-widget-panel { width: 340px; }
         .bw-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
         .bw-controls button { background: transparent; border: 1px solid #00B2FF; color: #00B2FF; width: 34px; height: 34px; cursor: pointer; font-size: 1.1rem; transition: 0.3s; }
         .bw-controls button:not(:disabled):hover { background: #00B2FF; color: #000; }
@@ -1607,13 +1611,8 @@ https://templatemo.com/tm-596-electric-xtra
         #bw-status { color: #FF5E00; font-size: 0.8rem; text-align: center; margin-top: 12px; min-height: 1em; }
 
 
-        /* C: SOURCES LIST widget (panel z-index 1100) */
-        #sources-widget-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1100; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; }
-        #sources-widget-overlay.open { display: flex; }
-        #sources-widget-panel { background: rgba(5, 5, 5, 0.97); border: 1px solid #00B2FF; box-shadow: 0 0 32px rgba(0, 178, 255, 0.25); padding: 20px; width: 460px; max-width: calc(100vw - 32px); max-height: 80vh; overflow-y: auto; font-family: 'Rajdhani', sans-serif; color: #ccc; }
-        .sw-titlebar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-        .sw-titlebar span { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: #00B2FF; text-transform: uppercase; letter-spacing: 2px; }
-        #sources-close { background: transparent; border: 1px solid #FF5E00; color: #FF5E00; cursor: pointer; padding: 2px 9px; font-family: 'Orbitron', sans-serif; font-size: 0.8rem; transition: 0.3s; }
+        /* C: SOURCES LIST widget (panel-specific rules) */
+        #sources-widget-panel { width: 460px; max-height: 80vh; overflow-y: auto; }
         .sw-head, .sw-row { display: grid; grid-template-columns: 2fr 1.4fr 0.8fr 0.8fr; gap: 8px; align-items: center; padding: 4px 0; }
         .sw-head { font-family: 'Orbitron', sans-serif; font-size: 0.6rem; color: #00B2FF; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #222; }
         .sw-row { font-size: 0.85rem; border-bottom: 1px solid #161616; }
@@ -1633,6 +1632,29 @@ https://templatemo.com/tm-596-electric-xtra
         </div>
     </div>
     <script>
+
+window.bwBindOverlay = function (btnId, overlayId, closeId, onOpen) {
+    "use strict";
+    var btn = document.getElementById(btnId);
+    var overlay = document.getElementById(overlayId);
+    var closeBtn = document.getElementById(closeId);
+    if (!btn || !overlay || !closeBtn) { return null; }
+    function close() { overlay.classList.remove("open"); }
+    btn.addEventListener("click", function () {
+        if (overlay.classList.contains("open")) { close(); return; }
+        if (onOpen) { onOpen(); }
+        overlay.classList.add("open");
+    });
+    closeBtn.addEventListener("click", close);
+    overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) { close(); }
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { close(); }
+    });
+    return { close: close };
+};
+
 
 (function () {
     "use strict";
@@ -1739,33 +1761,22 @@ https://templatemo.com/tm-596-electric-xtra
         grid.innerHTML = reportMap ? buildCalendar(view.y, view.m, todayStr) : "";
     }
 
+    // openWidget runs via the shared overlay controller, just before the
+    // panel becomes visible.
     function openWidget() {
         todayStr = pageToday();
         if (view.y === 0) {
             var now = clientNow();
             view = { y: now.y, m: now.m };
         }
-        overlay.classList.add("open");
         if (reportMap === null && status.textContent === "") {
             loadManifest();
         }
         render();
     }
 
-    function closeWidget() {
-        overlay.classList.remove("open");
-    }
-
-    btn.addEventListener("click", function () {
-        if (overlay.classList.contains("open")) { closeWidget(); } else { openWidget(); }
-    });
-    closeBtn.addEventListener("click", closeWidget);
-    overlay.addEventListener("click", function (e) {
-        if (e.target === overlay) { closeWidget(); }
-    });
-    document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") { closeWidget(); }
-    });
+    window.bwBindOverlay("past-reports-btn", "briefing-widget-overlay",
+                         "bw-close", openWidget);
     prevBtn.addEventListener("click", function () {
         view.m -= 1;
         if (view.m < 0) { view.m = 11; view.y -= 1; }
@@ -1791,14 +1802,9 @@ https://templatemo.com/tm-596-electric-xtra
 
 (function () {
     "use strict";
-    var btn = document.getElementById("sources-list-btn");
-    var overlay = document.getElementById("sources-widget-overlay");
     var rows = document.getElementById("sources-rows");
-    var closeBtn = document.getElementById("sources-close");
     var dataEl = document.getElementById("sources-data");
-    if (!btn || !overlay || !rows || !closeBtn || !dataEl) {
-        return;
-    }
+    if (!rows || !dataEl) { return; }
     var rendered = false;
 
     // load() renders the build-time rows JSON (script#sources-data) once:
@@ -1821,22 +1827,8 @@ https://templatemo.com/tm-596-electric-xtra
         rows.innerHTML = html || '<div class="sw-row">no sources recorded</div>';
     }
 
-    function closeWidget() {
-        overlay.classList.remove("open");
-    }
-
-    btn.addEventListener("click", function () {
-        if (overlay.classList.contains("open")) { closeWidget(); return; }
-        load();
-        overlay.classList.add("open");
-    });
-    closeBtn.addEventListener("click", closeWidget);
-    overlay.addEventListener("click", function (e) {
-        if (e.target === overlay) { closeWidget(); }
-    });
-    document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") { closeWidget(); }
-    });
+    window.bwBindOverlay("sources-list-btn", "sources-widget-overlay",
+                         "sources-close", load);
 })();
 
     </script>
