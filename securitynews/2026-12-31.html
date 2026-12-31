@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Cyber Security News Roundup | 2026-12-31</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /*
+
+TemplateMo 596 Electric Xtra
+
+https://templatemo.com/tm-596-electric-xtra
+
+*/
+
+@charset "utf-8";
+
+/* CSS Document */
+
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+            font-weight: 400;
+        }
+
+        /* Animated background with hexagon pattern */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, transparent 2%, rgba(255, 94, 0, 0.03) 2%, rgba(255, 94, 0, 0.03) 3%, transparent 3%),
+                radial-gradient(circle at 75% 75%, transparent 2%, rgba(0, 178, 255, 0.03) 2%, rgba(0, 178, 255, 0.03) 3%, transparent 3%);
+            background-size: 80px 80px;
+            animation: grid-move 30s linear infinite;
+            z-index: -2;
+        }
+
+        /* Animated shapes */
+        .shapes-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+        }
+
+        .shape-circle {
+            width: 300px;
+            height: 300px;
+            border: 2px solid #FF5E00;
+            border-radius: 50%;
+            top: 10%;
+            left: 10%;
+            animation: float-rotate 20s ease-in-out infinite;
+        }
+
+        .shape-triangle {
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-bottom: 173px solid rgba(0, 178, 255, 0.2);
+            top: 60%;
+            right: 15%;
+            animation: float-rotate 25s ease-in-out infinite reverse;
+        }
+
+        .shape-square {
+            width: 150px;
+            height: 150px;
+            border: 2px solid #00B2FF;
+            transform: rotate(45deg);
+            bottom: 20%;
+            left: 20%;
+            animation: float-rotate 22s ease-in-out infinite;
+        }
+
+        @keyframes float-rotate {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translateY(-30px) rotate(90deg) scale(1.1);
+            }
+            50% {
+                transform: translateY(20px) rotate(180deg) scale(0.9);
+            }
+            75% {
+                transform: translateY(-10px) rotate(270deg) scale(1.05);
+            }
+        }
+
+        /* Gradient overlay */
+        .gradient-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 94, 0, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 50%, rgba(0, 178, 255, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+            z-index: -1;
+            animation: gradient-shift 10s ease-in-out infinite;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(180deg); }
+        }
+
+        @keyframes grid-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(80px, 80px); }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        .particle::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #FF5E00;
+            box-shadow: 0 0 10px #FF5E00, 0 0 20px #FF5E00;
+            animation: float-up 15s linear infinite;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 94, 0, 0.1);
+        }
+
+        nav.scrolled {
+            padding: 15px 50px;
+            background: rgba(10, 10, 10, 0.95);
+            box-shadow: 0 5px 30px rgba(255, 94, 0, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 10px;
+        }
+
+        .logo-svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', monospace;
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #FF5E00, #00B2FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255, 94, 0, 0.5);
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                filter: brightness(1);
+                text-shadow: 0 0 30px rgba(255, 94, 0, 0.5);
+            }
+            50% { 
+                filter: brightness(1.5);
+                text-shadow: 0 0 40px rgba(255, 94, 0, 0.8);
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffffff;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            font-family: 'Orbitron', monospace;
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        .nav-links a.active {
+            opacity: 1;
+            color: #FF5E00;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover::before,
+        .nav-links a.active::before {
+            border-color: #FF5E00;
+            box-shadow: inset 0 0 10px rgba(255, 94, 0, 0.5);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #FF5E00, #00B2FF);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 94, 0, 0.8);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Mobile menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: #FF5E00;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 80px 20px 20px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1200px;
+            animation: fade-in-up 1s ease-out;
+            z-index: 10;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Text Rotator Styles */
+        .text-rotator {
+            position: relative;
+            min-height: 100px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .text-set {
+            position: absolute;
+            width: 100%;
+            opacity: 0;
+            display: none;
+        }
+
+        .text-set.active {
+            opacity: 1;
+            display: block;
+        }
+
+        .glitch-text {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(0.98rem, 2.94vw, 2.4rem);
+            font-weight: 900;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-shadow: 0 0 20px rgba(255, 94, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: charFlyIn 0.5s ease-out forwards;
+        }
+
+        @keyframes charFlyIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .char.out {
+            animation: charFlyOut 0.3s ease-in forwards;
+        }
+
+        @keyframes charFlyOut {
+            to {
+                opacity: 0;
+                transform: translateY(-30px) rotateX(90deg);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            opacity: 0;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            font-weight: 300;
+        }
+
+        .subtitle.visible {
+            animation: subtitleFade 0.8s ease-out 0.5s forwards;
+        }
+
+        @keyframes subtitleFade {
+            to {
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .glitch-text {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2.6rem, 10vw, 3.8rem);
+            font-weight: 900;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-shadow: 0 0 20px rgba(255, 94, 0, 0.5);
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch-text::before {
+            animation: glitch-1 0.5s infinite;
+            color: #FF5E00;
+            z-index: -1;
+            text-shadow: -2px 0 #FF5E00;
+        }
+
+        .glitch-text::after {
+            animation: glitch-2 0.5s infinite;
+            color: #00B2FF;
+            z-index: -1;
+            text-shadow: 2px 0 #00B2FF;
+        }
+
+        @keyframes glitch-1 {
+            0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+            20% { clip-path: inset(33% 0 33% 0); transform: translate(-2px); }
+            40% { clip-path: inset(66% 0 0 0); transform: translate(2px); }
+            60% { clip-path: inset(0 0 66% 0); transform: translate(1px); }
+            80% { clip-path: inset(25% 0 50% 0); transform: translate(-1px); }
+        }
+
+        @keyframes glitch-2 {
+            0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+            20% { clip-path: inset(50% 0 25% 0); transform: translate(2px); }
+            40% { clip-path: inset(0 0 75% 0); transform: translate(-2px); }
+            60% { clip-path: inset(75% 0 0 0); transform: translate(-1px); }
+            80% { clip-path: inset(40% 0 40% 0); transform: translate(1px); }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            opacity: 0.6;
+            animation: fade-in 1s ease-out 0.5s both;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            font-weight: 300;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 0.6; }
+        }
+
+        .cta-container {
+            position: absolute;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            z-index: 100;
+        }
+
+        .cta-button {
+            padding: 12px 30px;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+        }
+
+        .cta-primary {
+            background: linear-gradient(45deg, #FF5E00, #00B2FF);
+            color: white;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 30px rgba(255, 94, 0, 0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 30px rgba(255, 94, 0, 0.5);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 0 0 40px rgba(255, 94, 0, 0.8);
+            }
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: #FF5E00;
+            border: 2px solid #FF5E00;
+            box-shadow: inset 0 0 20px rgba(255, 94, 0, 0.1);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-secondary:hover {
+            background: rgba(255, 94, 0, 0.1);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(255, 94, 0, 0.4), inset 0 0 30px rgba(255, 94, 0, 0.2);
+            border-color: #ffffff;
+        }
+
+        /* Features Section with Tabs */
+        .features {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(45deg, #FF5E00, #00B2FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .feature-tabs {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 94, 0, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-item {
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+
+        .tab-item:hover {
+            background: rgba(255, 94, 0, 0.1);
+            border-color: rgba(255, 94, 0, 0.3);
+        }
+
+        .tab-item.active {
+            background: linear-gradient(45deg, rgba(255, 94, 0, 0.2), rgba(0, 178, 255, 0.2));
+            border-color: #FF5E00;
+            box-shadow: 0 0 20px rgba(255, 94, 0, 0.3);
+        }
+
+        .tab-icon {
+            font-size: 1.5rem;
+        }
+
+        .feature-content {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 94, 0, 0.2);
+            border-radius: 10px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            min-height: 400px;
+        }
+
+        .content-panel {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-panel.active {
+            display: block;
+        }
+
+        .content-panel h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ffffff, #FF5E00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .content-panel p {
+            line-height: 1.8;
+            opacity: 0.8;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            opacity: 0.8;
+        }
+
+        .feature-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #FF5E00;
+            font-size: 1.2rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #FF5E00, #00B2FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            opacity: 0.8;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .about-visual {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-graphic {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .about-graphic::before,
+        .about-graphic::after {
+            content: '';
+            position: absolute;
+            border: 2px solid #FF5E00;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 94, 0, 0.5);
+        }
+
+        .about-graphic::before {
+            width: 100%;
+            height: 100%;
+            animation: rotate 20s linear infinite;
+        }
+
+        .about-graphic::after {
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            border-color: #00B2FF;
+            animation: rotate 15s linear infinite reverse;
+            box-shadow: 0 0 30px rgba(0, 178, 255, 0.5);
+        }
+
+        /* Alternative graphic for second row */
+        .about-graphic-alt {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hexagon {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #FF5E00, #00B2FF);
+            opacity: 0.3;
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+        }
+
+        .hexagon:nth-child(1) {
+            width: 150px;
+            height: 150px;
+            animation: hexagon-rotate 8s linear infinite;
+        }
+
+        .hexagon:nth-child(2) {
+            width: 100px;
+            height: 100px;
+            animation: hexagon-rotate 12s linear infinite reverse;
+            opacity: 0.5;
+        }
+
+        .hexagon:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            animation: hexagon-rotate 15s linear infinite;
+            opacity: 0.2;
+        }
+
+        @keyframes hexagon-rotate {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 94, 0, 0.2);
+            border-radius: 10px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #FF5E00;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 94, 0, 0.3);
+            color: white;
+            font-size: 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #FF5E00;
+            box-shadow: 0 0 20px rgba(255, 94, 0, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #FF5E00, #00B2FF);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 94, 0, 0.5);
+        }
+
+        .contact-info {
+            padding: 40px;
+        }
+
+        .contact-info h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #ffffff, #FF5E00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .info-item {
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #FF5E00, #00B2FF);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .info-details h4 {
+            color: #FF5E00;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .info-details p {
+            opacity: 0.8;
+        }
+
+        /* Map Section */
+        .map-container {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 94, 0, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            opacity: 0.6;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255, 94, 0, 0.1) 50%, transparent 60%);
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            border-top: 1px solid rgba(255, 94, 0, 0.2);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #FF5E00;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: #00B2FF;
+            text-shadow: 0 0 10px currentColor;
+        }
+
+        .copyright {
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        .copyright a {
+            color: #FF5E00;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .copyright a:hover {
+            color: #00B2FF;
+            text-shadow: 0 0 10px currentColor;
+        }
+
+        /* Scanlines effect */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: linear-gradient(
+                transparent 50%,
+                rgba(255, 94, 0, 0.01) 50%
+            );
+            background-size: 100% 4px;
+            animation: scanlines 8s linear infinite;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        @keyframes scanlines {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(10px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0);
+                box-shadow: 0 0 30px rgba(255, 94, 0, 0.5);
+            }
+            50% { 
+                transform: translateY(-10px);
+                box-shadow: 0 10px 40px rgba(255, 94, 0, 0.7);
+            }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(10, 10, 10, 0.95);
+                flex-direction: column;
+                align-items: center;
+                justify-content: start;
+                padding-top: 50px;
+                transition: left 0.3s ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero-content {
+                padding: 0 20px;
+            }
+
+            .glitch-text {
+                font-size: clamp(1.2rem, 4.9vw, 2.4rem);
+            }
+
+            .text-rotator {
+                min-height: 150px;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .cta-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .features-container {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-tabs {
+                display: block;
+                padding: 20px;
+                max-width: 100%;
+            }
+
+            .tab-item {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-graphic {
+                width: 200px;
+                height: 200px;
+            }
+
+            .shape-circle,
+            .shape-triangle,
+            .shape-square {
+                transform: scale(0.6);
+            }
+        }
+        body { background-color: #050505 !important; color: #ccc !important; font-family: 'Rajdhani', sans-serif !important; margin: 0; padding: 0; }
+        .grid-bg, .gradient-overlay, .scanlines { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        #navbar { position: fixed !important; top: 0; left: 0; width: 100%; z-index: 1000 !important; background: rgba(0,0,0,0.9) !important; backdrop-filter: blur(10px); border-bottom: 1px solid #00B2FF !important; padding: 10px 0 !important; }
+        .nav-container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; flex-wrap: wrap; row-gap: 8px; }
+        .logo-text { font-family: 'Orbitron', sans-serif !important; font-weight: 900 !important; color: #00B2FF !important; letter-spacing: clamp(0.5px, 0.18vw, 2px) !important; font-size: clamp(0.55rem, 2.2vw, 24px) !important; white-space: nowrap; }
+        .nav-buttons button { white-space: nowrap; }
+        .main-container { max-width: 1100px; margin: 100px auto 40px auto; padding: 0 20px; position: relative; z-index: 10; }
+        /* Mobile: the fixed navbar can never fully cover the header — content starts below its worst-case wrapped height. */
+        @media (max-width: 768px) { .main-container { margin-top: 120px; } }
+        .page-header { border-left: 4px solid #FF5E00; padding-left: 20px; margin-bottom: 40px; }
+        .page-header h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.15rem, 4.6vw, 2rem); color: #fff; margin: 0; text-transform: uppercase; letter-spacing: clamp(1px, 0.33vw, 3px); }
+        .page-header p { font-family: 'Orbitron', sans-serif; font-size: 0.9rem; color: #00B2FF; margin: 5px 0 0 0; text-transform: uppercase; }
+        footer { text-align: center; padding: 40px 0; font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #666; border-top: 1px solid #222; margin-top: 60px; }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div><div class="gradient-overlay"></div><div class="scanlines"></div>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo-link" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                <svg width="30" height="30" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="20,2 38,14 38,26 20,38 2,26 2,14" fill="none" stroke="#00B2FF" stroke-width="2"/>
+                    <circle cx="20" cy="20" r="3" fill="#FF5E00"/>
+                </svg>
+                <span class="logo-text">DAILY CYBER SECURITY NEWS ROUNDUP</span>
+            </a>
+            <div class="nav-buttons" style="display: flex; align-items: center; gap: 12px;">
+                <button id="sources-list-btn" type="button" style="background: transparent; border: 1px solid #00B2FF; color: #00B2FF; padding: 6px 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase; transition: 0.3s;" onmouseover="this.style.background='#00B2FF'; this.style.color='#000'" onmouseout="this.style.background='transparent'; this.style.color='#00B2FF'">SOURCES LIST</button>
+                <button id="past-reports-btn" type="button" data-page-date="2026-12-31" style="background: transparent; border: 1px solid #00B2FF; color: #00B2FF; padding: 6px 14px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase; transition: 0.3s;" onmouseover="this.style.background='#00B2FF'; this.style.color='#000'" onmouseout="this.style.background='transparent'; this.style.color='#00B2FF'">PAST REPORTS</button>
+            </div>
+        </div>
+    </nav>
+    <div class="main-container">
+        <div class="page-header">
+            <h1>Security Intelligence</h1>
+            <p>Operational Report // 2026-12-31 <span id="generated-at" data-generated-at="2026-12-31T14:52:27.456351+00:00">Generated 2026-12-31 14:52 UTC</span></p>
+        </div>
+        <div class="intel-feed">
+        <div style="position: relative; border: 1px solid #00B2FF; box-shadow: 0 0 24px rgba(0,178,255,0.3); padding: 2px;"><div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">NSA, NIST and CISA name specific crypto algorithms to retire immediately after AI-driven cryptanalytic breakthroughs</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.6rem; font-weight: 700; color: #000; background: #00B2FF; border: 1px solid #FF5E00; padding: 3px 8px; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; align-self: center; margin-left: 10px;">TOP INTEL</span><span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">7 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">US intelligence and security agencies jointly warned that mathematical discoveries made by AI labs put widely used cryptography at risk, naming DSA, elliptic-curve schemes, older Diffie-Hellman groups and pairing-based cryptography for immediate attention, with P-256 and Ed25519 next. NIST has deprecated P-256 and Ed25519 for new digital signatures and key establishment after December 31, 2027 — eight years earlier than previously planned — and agencies are urging organizations to accelerate migration to post-quantum algorithms.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[BleepingComputer]</span><a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[The Record]</span><a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Intelligence and security agencies specify four cryptologic algorithms that need attention now</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[CyberScoop]</span><a href="https://cyberscoop.com/federal-agencies-warn-mitigate-encryption-algorithms-post-quantum-immediately/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Some encryption algorithms need to be mitigated ‘immediately,’ federal agencies warn</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[The Hacker News]</span><a href="https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[SecurityWeek]</span><a href="https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">US Government Names Crypto Algorithms at Risk From AI Discoveries</a></li>
+                </ul>
+                
+            <div style="margin-top: 15px;">
+                <button onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none';" 
+                        style="background: transparent; border: 1px solid #00B2FF; color: #00B2FF; padding: 4px 12px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-size: 0.6rem; text-transform: uppercase; transition: 0.3s;"
+                        onmouseover="this.style.background='#00B2FF'; this.style.color='#000'" 
+                        onmouseout="this.style.background='transparent'; this.style.color='#00B2FF'">
+                    Show additional sources
+                </button>
+                <ul style="display: none; list-style: none; padding: 10px 0; margin: 10px 0; border-left: 2px solid #FF5E00; padding-left: 15px;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[Security Affairs]</span><a href="https://securityaffairs.com/206951/security/us-warns-of-new-ai-driven-risks-to-encryption-and-urges-faster-post-quantum-migration.html" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">US Warns of New AI-Driven Risks to Encryption and Urges Faster Post-Quantum Migration</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[Malwarebytes Labs]</span><a href="https://www.malwarebytes.com/blog/ai/2026/12/encryption-in-2027-how-safe-is-your-data" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Encryption in 2027: How safe is your data?</a></li>
+                </ul>
+            </div>
+            
+            </div>
+        </div></div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">CISA orders patching of 8 actively exploited flaws in VMware vCenter, Trellix HX and PaperCut; GLPI and CAREL flaws also added to KEV</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">4 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">CISA added eight actively exploited vulnerabilities to its Known Exploited Vulnerabilities catalog on December 30: four PaperCut NG/MF flaws, three Trellix HX Console flaws and one Broadcom VMware vCenter flaw (CVE-2026-149566, an authenticated sendmail command injection — the third exploited vCenter bug in two months). Security Affairs reports the same KEV push also added Validator, pluginsGLPI GenericObject, CAREL boss supervisors and Teclib GLPI flaws, with federal civilian agencies required to remediate.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[The Hacker News]</span><a href="https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[GBHackers News]</span><a href="https://gbhackers.com/cisa-warns-vulnerabilities-in-vmware-trellix-and-papercut/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">CISA Warns of 8 Actively Exploited Vulnerabilities in VMware, Trellix, and PaperCut</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[SecurityWeek]</span><a href="https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Third VMware vCenter Flaw Flagged as Exploited in Two Months</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[Security Affairs]</span><a href="https://securityaffairs.com/206939/security/u-s-cisa-adds-validator-pluginsglpi-genericobject-carel-boss-supervisors-and-teclib-glpi-flaws-to-its-known-exploited-vulnerabilities-catalog.html" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">U.S. CISA adds Validator, pluginsGLPI GenericObject, CAREL boss supervisors, and Teclib GLPI flaws to its Known Exploited Vulnerabilities catalog</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">GitHub rushes to fix Actions flaw that could compromise CI/CD workflows, briefly degrading the service</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">2 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">GitHub disclosed it took immediate action to contain a potential security issue that could have allowed a threat actor to compromise certain GitHub Actions workflows, temporarily reducing Actions availability. GitHub said patching was completed on December 31 and the service is operating normally.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[The Hacker News]</span><a href="https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[GBHackers News]</span><a href="https://gbhackers.com/github-actions-security-flaw/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">GitHub Actions Security Flaw Triggers Temporary Service Disruption</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">France takes state websites offline amid 'unprecedented' wave of cyberattacks on public services</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">1 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">The French government pulled its tax website offline and suspended driver's license applications following a cyber intrusion, with Prime Minister Sébastien Lecornu warning that an unprecedented wave of cyberattacks is disrupting public services.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[The Record]</span><a href="https://therecord.media/france-cyberattacks-website-offline" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">France pulls the plug on state websites amid ‘unprecedented’ hacks</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">At least 18 European banks across six countries shut or restrict online banking as attack surge stokes AI fears</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">1 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">At least 18 banks in six European countries have restricted or shut off online services over the past two weeks — some following security breaches, others as a precaution — amid growing concern that AI-enabled cyberattacks could cause widespread disruption to the financial sector.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[The Record]</span><a href="https://therecord.media/european-banks-shut-online-services-amid-ai-fears" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">European banks shut off online services as cyberattacks surge</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">Zoho confirms customer records copied after two employee accounts taken over by social engineering</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">2 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">Zoho said attackers compromised the work accounts of two employees through social engineering and used one of them to copy customer information from its systems. The company said no login credentials, passwords, tokens or payment card data were taken.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[SecurityWeek]</span><a href="https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Zoho Customer Data Exfiltrated in Social Engineering Attack</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[The Hacker News]</span><a href="https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">Google Ads abused to push iPhone exploit kits through fake streaming sites; infections in 90+ countries</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">1 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">A financially motivated operator is using Google display ads to funnel victims from fake streaming sites into iPhone exploit kits that install a data stealer iVerify tracks as P7. On December 29, iVerify said thousands of infected iPhones in more than 90 countries and territories were sending stolen data.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[GBHackers News]</span><a href="https://gbhackers.com/google-ads-abuse/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Hackers Use Google Ads to Deliver iPhone Exploit Kits Through Fake Streaming Sites</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">AI-assisted attackers abused HaloPSA anonymous ticket API weeks before Halo2Shell disclosure</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">1 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">An AI-assisted operation abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of the Halo2Shell flaw became public. The activity involved Numa, an AI agent harness assessed to be used by a Russian-speaking operator to break into websites.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[The Hacker News]</span><a href="https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">Google rolls out post-quantum TLS key exchange across Android 12 and newer</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">2 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">Google is upgrading Android's network stack to resist future quantum attacks, rolling out hybrid post-quantum key exchange X25519MLKEM768 — pairing classical X25519 with NIST's ML-KEM — as the preferred option for TLS 1.3 on supported devices running Android 12 and newer.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[The Hacker News]</span><a href="https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[GBHackers News]</span><a href="https://gbhackers.com/google-to-upgrade-android-network-security/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Google to Upgrade Android Network Security to Defend Against Quantum Computing Attacks</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">Crypto.com warns customer transaction data at risk after breach at third-party provider ScyllaDB</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">1 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">Crypto.com said transaction data belonging to its Exchange customers may have been affected by a security incident at ScyllaDB, one of its third-party service providers. The company said it contacted all potentially affected customers.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[GBHackers News]</span><a href="https://gbhackers.com/crypto-com-customer-transaction-data-at-risk/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Crypto.com Customer Transaction Data at Risk Following ScyllaDB Cyberattack</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">Anthropic detects and blocks cyberattack similar to one that led to Google's Gemini 4 code theft</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">1 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">Anthropic was targeted by a cyberattack similar to a recent incident disclosed by Google this week, but detected and successfully blocked the attempts to breach its systems, according to Reuters citing a person familiar with the matter.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[The Hacker News]</span><a href="https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">New Vim flaw executes arbitrary commands on Linux and macOS when opening crafted text files</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">1 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">A vulnerability in the terminal-based Vim editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[BleepingComputer]</span><a href="https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">New Vim flaw allows Linux, macOS command execution when opening files</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">SynkLoader fake-IT-support campaign exfiltrates about 43.8GB of corporate data</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">1 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">A fake IT support campaign delivered SynkLoader malware variants and let attackers pull roughly 43.8GB of corporate data into cloud storage. Researcher Or Cohen tracked the activity from November 20 to December 10, 2026, confirming three intrusions at one organization with two more affected.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[GBHackers News]</span><a href="https://gbhackers.com/synkloader-malware/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">SynkLoader Malware Steals 43.8GB of Corporate Data Through Fake IT Support Attacks</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">Privacy round-up: Claude Desktop leaks chat titles to fraud tracker; WhatsApp Mac logs relationship metadata</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">2 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">Claude Desktop for macOS sent private conversation titles, account identifiers and device fingerprints to fraud-detection provider Sift Science, according to cache evidence published by David Bellamy, with one captured title revealing personal health information. Separately, Symbolic Software researchers found WhatsApp for Mac records when users add contacts, how often profiles are opened and whether messages are left unread — no E2EE break, but detailed relationship metadata.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[GBHackers News]</span><a href="https://gbhackers.com/claude-desktop-sends-private-chat-titles/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Claude Desktop Sends Private Chat Titles and Account IDs to Third-Party Fraud Tracker</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[GBHackers News]</span><a href="https://gbhackers.com/whatsapp-can-track-users-relationships/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">WhatsApp Can Track Users’ Relationships Without Reading Their Encrypted Messages</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">BreachForums seller DisnyLoggerr markets VPN, RDP and Domain Admin access alongside 996 C2 sessions</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">1 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">A BreachForums account created December 24 is selling corporate network access and a command-and-control panel, with listings tied to schools, healthcare providers, manufacturers, telecom firms and logistics companies alongside 996 advertised C2 sessions.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[GBHackers News]</span><a href="https://gbhackers.com/disnyloggerr-access-sale/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">DisnyLoggerr Advertises VPN, RDP and Domain Admin Access Alongside 996 C2 Sessions</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">Phishers stage fake video conference to trick CEO into surrendering his password</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">1 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">Attackers lured a CEO into a fake video conference and used a bogus update pushed over Telegram to capture his password — a reminder that multi-step social engineering still defeats even security-aware executives.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[The Register Security]</span><a href="https://www.theregister.com/security/2026/12/31/phishers-created-fake-video-conference-to-fool-ceo-into-giving-up-his-password/5318643" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Phishers created fake video conference to fool CEO into giving up his password</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">AI velocity round-up: op-ed urges legacy-tech triage, HPE survey finds no AI incident plans, Microsoft details agentic defenses; Chicane deception proxy released</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">7 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">Cisco analysts argue AI has compressed vulnerability weaponization from 60 days to under an hour, making unpatchable legacy hardware and slow post-quantum migration the defining risk, while CyberScoop's patching-prioritization piece notes attackers now weaponize new flaws within hours of a record number of disclosures. An HPE survey of 2,450 IT leaders found 93% confident they could catch a misbehaving AI agent but most lack an incident plan; Microsoft published guidance applying Microsoft Perception and Defender to reported AI-powered attacks; identity-security reporting catalogued overlooked blind spots; and Manifold Security released Chicane, an open-source reverse proxy that feeds AI attack agents fake credentials and decoy APIs.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[CyberScoop]</span><a href="https://cyberscoop.com/ai-velocity-gap-legacy-tech-post-quantum-cryptography-cisco-op-ed/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">The velocity gap: AI’s cybersecurity risk is hiding in plain sight</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[CyberScoop]</span><a href="https://cyberscoop.com/how-to-prioritize-vulnerability-patching-same-day-exploitation-2027/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">How to decide what to patch in a same-day exploitation era</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[Help Net Security]</span><a href="https://www.helpnetsecurity.com/2026/12/31/ai-incident-response-plan/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Your AI agent just went rogue, and there’s probably no incident plan</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[Microsoft Security Response Center]</span><a href="https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[Help Net Security]</span><a href="https://www.helpnetsecurity.com/2026/12/31/identity-security-trends-2026-reports/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">The identity security blind spots attackers are counting on</a></li>
+                </ul>
+                
+            <div style="margin-top: 15px;">
+                <button onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none';" 
+                        style="background: transparent; border: 1px solid #00B2FF; color: #00B2FF; padding: 4px 12px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-size: 0.6rem; text-transform: uppercase; transition: 0.3s;"
+                        onmouseover="this.style.background='#00B2FF'; this.style.color='#000'" 
+                        onmouseout="this.style.background='transparent'; this.style.color='#00B2FF'">
+                    Show additional sources
+                </button>
+                <ul style="display: none; list-style: none; padding: 10px 0; margin: 10px 0; border-left: 2px solid #FF5E00; padding-left: 15px;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[Help Net Security]</span><a href="https://www.helpnetsecurity.com/2026/12/31/chicane-open-source-deception-proxy-ai-attackers/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Chicane: Open-source deception proxy for AI attackers</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[SecurityWeek]</span><a href="https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor</a></li>
+                </ul>
+            </div>
+            
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">Year-end threat outlooks: Flashpoint expects state-backed attacks on critical infrastructure to persist into 2027; Dark Reading tallies the year's bright spots</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">2 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">Flashpoint's 2026 year-end analysis finds geopolitical conflict drove hacktivist and state-linked cyber activity all year and expects the same dynamics — with greater risk to critical infrastructure — to continue in 2027. Dark Reading's counterpoint highlights AI-driven patching gains, community collaboration and a heightened public security conversation as 2026's silver linings.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[GBHackers News]</span><a href="https://gbhackers.com/state-backed-cyber-threats/" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Flashpoint Warns State-Backed Cyber Threats Could Disrupt Critical Infrastructure in 2027</a></li><li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[Dark Reading]</span><a href="https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">The Good News: Cybersecurity's Bright Spots in 2026</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        
+        <div style="background: rgba(26,26,26,0.8); border: 1px solid #333; border-left: 4px solid #FF5E00; padding: 20px; margin-bottom: 20px; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#00B2FF'" onmouseout="this.style.borderColor='#333'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h3 style="color: #FF5E00; text-transform: uppercase; font-family: 'Orbitron', sans-serif; font-size: clamp(1.05rem, 4vw, 1.4rem); margin: 0; flex: 1 1 160px; min-width: 0;">Spanish soccer federation RFEF hit by cyberattack ahead of winter transfer window</h3>
+                <span style="font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: #00B2FF; background: rgba(0,178,255,0.1); padding: 2px 8px; border: 1px solid #00B2FF;">1 SRC</span>
+            </div>
+            <p style="color: #ccc; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; line-height: 1.5; margin-bottom: 15px;">Spain's national soccer federation disclosed a cyberattack affecting the digital platform used to register players and issue licenses, landing just before the winter transfer window.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <span style="font-size: 0.7rem; color: #00B2FF; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">Verified Sources:</span>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="color: #00B2FF; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; white-space: nowrap; text-transform: uppercase;">[The Record]</span><a href="https://therecord.media/spain-football-rfef-cyberattack" target="_blank" rel="noopener noreferrer" style="color: #FF5E00; text-decoration: none; font-size: 0.9rem; font-family: 'Rajdhani', sans-serif; min-width: 0; overflow-wrap: anywhere;">Spanish soccer federation hit by cyberattack ahead of winter transfer window</a></li>
+                </ul>
+                
+            </div>
+        </div>
+        </div>
+    </div>
+    <footer>Generated automatically by Daily Cyber Security News Roundup</footer>
+    <!--BRIEFING-WIDGET-->
+    <style>
+
+        /* shared briefing overlay chrome (panel z-index 1100) */
+        #briefing-widget-overlay, #sources-widget-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1100; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; }
+        #briefing-widget-overlay.open, #sources-widget-overlay.open { display: flex; }
+        #briefing-widget-panel, #sources-widget-panel { background: rgba(5, 5, 5, 0.97); border: 1px solid #00B2FF; box-shadow: 0 0 32px rgba(0, 178, 255, 0.25); padding: 20px; max-width: calc(100vw - 32px); max-height: calc(100vh - 24px); overflow-y: auto; font-family: 'Rajdhani', sans-serif; color: #ccc; }
+        .bw-titlebar, .sw-titlebar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .bw-titlebar span, .sw-titlebar span { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: #00B2FF; text-transform: uppercase; letter-spacing: 2px; }
+        #bw-close, #sources-close { background: transparent; border: 1px solid #FF5E00; color: #FF5E00; cursor: pointer; padding: 2px 9px; font-family: 'Orbitron', sans-serif; font-size: 0.8rem; transition: 0.3s; }
+
+
+        /* B1: past-reports calendar widget (panel-specific rules) */
+        #briefing-widget-panel { width: 340px; }
+        .bw-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .bw-controls button { background: transparent; border: 1px solid #00B2FF; color: #00B2FF; width: 34px; height: 34px; cursor: pointer; font-size: 1.1rem; transition: 0.3s; }
+        .bw-controls button:not(:disabled):hover { background: #00B2FF; color: #000; }
+        .bw-controls button:disabled { opacity: 0.3; cursor: default; }
+        #bw-monthlabel { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: #fff; text-transform: uppercase; letter-spacing: 1px; }
+        #bw-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+        .bw-dow { font-family: 'Orbitron', sans-serif; font-size: 0.6rem; color: #00B2FF; text-align: center; text-transform: uppercase; padding: 4px 0; }
+        .bw-day { font-size: 0.85rem; text-align: center; color: #555; padding: 2px 0; }
+        .bw-day a { display: block; color: #00B2FF; text-decoration: none; border: 1px solid rgba(0, 178, 255, 0.4); padding: 5px 0; transition: 0.3s; }
+        .bw-day a:hover { background: #00B2FF; color: #000; }
+        .bw-day.bw-today { color: #FF5E00; }
+        .bw-day.bw-today a { border-color: #FF5E00; color: #FF5E00; }
+        .bw-day.bw-today a:hover { color: #000; }
+        .bw-day.bw-today.bw-bare { border: 1px solid #FF5E00; }
+        #bw-status { color: #FF5E00; font-size: 0.8rem; text-align: center; margin-top: 12px; min-height: 1em; }
+
+
+        /* C: SOURCES LIST widget (panel-specific rules) */
+        #sources-widget-panel { width: 460px; max-height: 80vh; overflow-y: auto; }
+        .sw-head, .sw-row { display: grid; grid-template-columns: 2fr 1.4fr 0.8fr 0.8fr; gap: 8px; align-items: center; padding: 4px 0; }
+        .sw-head { font-family: 'Orbitron', sans-serif; font-size: 0.6rem; color: #00B2FF; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #222; }
+        .sw-row { font-size: 0.85rem; border-bottom: 1px solid #161616; }
+        .sw-cat { color: #888; }
+        .sw-count { color: #fff; text-align: center; }
+        .sw-status { text-align: center; color: #888; }
+        .sw-status.sw-ok { color: #00B2FF; }
+        .sw-status.sw-error { color: #FF5E00; }
+
+    </style>
+        <div id="briefing-widget-overlay">
+        <div id="briefing-widget-panel">
+            <div class="bw-titlebar"><span>Past Reports</span><button id="bw-close" type="button">✕</button></div>
+            <div class="bw-controls"><button id="bw-prev" type="button">‹</button><span id="bw-monthlabel"></span><button id="bw-next" type="button">›</button></div>
+            <div id="bw-grid"></div>
+            <p id="bw-status"></p>
+        </div>
+    </div>
+    <script>
+
+window.bwBindOverlay = function (btnId, overlayId, closeId, onOpen) {
+    "use strict";
+    var btn = document.getElementById(btnId);
+    var overlay = document.getElementById(overlayId);
+    var closeBtn = document.getElementById(closeId);
+    if (!btn || !overlay || !closeBtn) { return null; }
+    function close() { overlay.classList.remove("open"); }
+    btn.addEventListener("click", function () {
+        if (overlay.classList.contains("open")) { close(); return; }
+        if (onOpen) { onOpen(); }
+        overlay.classList.add("open");
+    });
+    closeBtn.addEventListener("click", close);
+    overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) { close(); }
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { close(); }
+    });
+    return { close: close };
+};
+
+
+(function () {
+    "use strict";
+    var MONTHS = ["January", "February", "March", "April", "May", "June",
+                  "July", "August", "September", "October", "November", "December"];
+    var DOW = ["S", "M", "T", "W", "T", "F", "S"];
+    var btn = document.getElementById("past-reports-btn");
+    var overlay = document.getElementById("briefing-widget-overlay");
+    var grid = document.getElementById("bw-grid");
+    var label = document.getElementById("bw-monthlabel");
+    var prevBtn = document.getElementById("bw-prev");
+    var nextBtn = document.getElementById("bw-next");
+    var closeBtn = document.getElementById("bw-close");
+    var status = document.getElementById("bw-status");
+    if (!btn || !overlay || !grid || !label || !prevBtn || !nextBtn || !closeBtn || !status) {
+        return;
+    }
+    var reportMap = null;  // {"YYYY-MM-DD": url} from the reports.json manifest
+    var earliest = null;   // "YYYY-MM" of the earliest manifest report
+    var view = { y: 0, m: 0 };  // month currently shown (set on first open)
+    var todayStr = "";     // the page's own date (YYYY-MM-DD)
+
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function toKey(y, m, d) { return y + "-" + pad(m + 1) + "-" + pad(d); }
+    function monthKey(y, m) { return y + "-" + pad(m + 1); }
+
+    function clientNow() {
+        var d = new Date();
+        return { y: d.getFullYear(), m: d.getMonth() };
+    }
+
+    // Today = the page's own date: data-page-date emitted by bot.py from
+    // --date, then the dated filename, then the client date.
+    function pageToday() {
+        var attr = btn.getAttribute("data-page-date");
+        if (attr && /^\d{4}-\d{2}-\d{2}$/.test(attr)) { return attr; }
+        var m = (location.pathname || "").match(/(\d{4}-\d{2}-\d{2})\.html?(\?|$)/);
+        if (m) { return m[1]; }
+        var d = new Date();
+        return toKey(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+
+    function loadManifest() {
+        var url = window.BRIEFING_MANIFEST_URL || "/reports.json";
+        fetch(url, { cache: "no-store" })
+            .then(function (resp) {
+                if (!resp.ok) { throw new Error("HTTP " + resp.status); }
+                return resp.json();
+            })
+            .then(function (data) {
+                reportMap = {};
+                earliest = null;
+                (data.reports || []).forEach(function (r) {
+                    if (!r || typeof r.date !== "string" || !r.url) { return; }
+                    reportMap[r.date] = r.url;
+                    var ym = r.date.slice(0, 7);
+                    if (earliest === null || ym < earliest) { earliest = ym; }
+                });
+                status.textContent = "";
+                render();
+            })
+            .catch(function () {
+                reportMap = null;
+                status.textContent = "manifest unavailable when previewing locally";
+            });
+    }
+
+    // buildCalendar renders the month grid (Sun-first) for (year, month) as
+    // an HTML string: days that have a report are cyan links to the
+    // manifest url, days without one are plain grey text, and the cell for
+    // todayStr gets the bw-today highlight.
+    function buildCalendar(year, month, todayStr) {
+        var html = "";
+        DOW.forEach(function (dow) {
+            html += '<span class="bw-dow">' + dow + "</span>";
+        });
+        var firstWeekday = new Date(year, month, 1).getDay();
+        var daysInMonth = new Date(year, month + 1, 0).getDate();
+        for (var blank = firstWeekday; blank > 0; blank--) {
+            html += '<span class="bw-day bw-empty"></span>';
+        }
+        for (var day = 1; day <= daysInMonth; day++) {
+            var key = toKey(year, month, day);
+            var url = reportMap ? reportMap[key] : null;
+            // bw-bare marks day cells without a report link: today's cell is
+            // a plain span, so it gets its own highlight box (the <a> cells
+            // already draw the box via .bw-day.bw-today a).
+            var cls = "bw-day" + (key === todayStr ? " bw-today" : "")
+                + (url ? "" : " bw-bare");
+            var inner = url
+                ? '<a href="' + url + '">' + day + "</a>"
+                : "<span>" + day + "</span>";
+            html += '<span class="' + cls + '">' + inner + "</span>";
+        }
+        return html;
+    }
+
+    function render() {
+        var now = clientNow();
+        var shown = monthKey(view.y, view.m);
+        prevBtn.disabled = earliest !== null && shown <= earliest;
+        nextBtn.disabled = shown >= monthKey(now.y, now.m);
+        label.textContent = MONTHS[view.m] + " " + view.y;
+        grid.innerHTML = reportMap ? buildCalendar(view.y, view.m, todayStr) : "";
+    }
+
+    // openWidget runs via the shared overlay controller, just before the
+    // panel becomes visible.
+    function openWidget() {
+        todayStr = pageToday();
+        if (view.y === 0) {
+            var now = clientNow();
+            view = { y: now.y, m: now.m };
+        }
+        if (reportMap === null && status.textContent === "") {
+            loadManifest();
+        }
+        render();
+    }
+
+    window.bwBindOverlay("past-reports-btn", "briefing-widget-overlay",
+                         "bw-close", openWidget);
+    prevBtn.addEventListener("click", function () {
+        view.m -= 1;
+        if (view.m < 0) { view.m = 11; view.y -= 1; }
+        render();
+    });
+    nextBtn.addEventListener("click", function () {
+        view.m += 1;
+        if (view.m > 11) { view.m = 0; view.y += 1; }
+        render();
+    });
+})();
+
+    </script>
+        <div id="sources-widget-overlay">
+        <div id="sources-widget-panel">
+            <div class="sw-titlebar"><span>Sources List</span><button id="sources-close" type="button">✕</button></div>
+            <div class="sw-head"><span>Source</span><span>Category</span><span>Articles</span><span>Feed</span></div>
+            <div id="sources-rows"></div>
+        </div>
+    </div>
+    <script type="application/json" id="sources-data">[{"name": "BleepingComputer", "category": "news_sites", "count": 2, "status": "ok"}, {"name": "The Hacker News", "category": "news_sites", "count": 7, "status": "ok"}, {"name": "Krebs on Security", "category": "news_sites", "count": 0, "status": "ok"}, {"name": "Ars Technica", "category": "news_sites", "count": 0, "status": "ok"}, {"name": "The Verge", "category": "news_sites", "count": 2, "status": "ok"}, {"name": "WIRED", "category": "news_sites", "count": 1, "status": "ok"}, {"name": "SANS Internet Storm Center", "category": "news_sites", "count": 1, "status": "ok"}, {"name": "Dark Reading", "category": "news_sites", "count": 2, "status": "ok"}, {"name": "SecurityWeek", "category": "news_sites", "count": 4, "status": "ok"}, {"name": "The Record", "category": "news_sites", "count": 4, "status": "ok"}, {"name": "The Register Security", "category": "news_sites", "count": 1, "status": "ok"}, {"name": "Schneier on Security", "category": "news_sites", "count": 0, "status": "ok"}, {"name": "Hack a Day", "category": "news_sites", "count": 5, "status": "ok"}, {"name": "Infosecurity Magazine", "category": "news_sites", "count": 0, "status": "ok"}, {"name": "Help Net Security", "category": "news_sites", "count": 3, "status": "ok"}, {"name": "GBHackers News", "category": "news_sites", "count": 10, "status": "ok"}, {"name": "TechCrunch Security", "category": "news_sites", "count": 0, "status": "ok"}, {"name": "CyberScoop", "category": "news_sites", "count": 3, "status": "ok"}, {"name": "eSecurity Planet", "category": "news_sites", "count": 0, "status": "ok"}, {"name": "Security Affairs", "category": "news_sites", "count": 2, "status": "ok"}, {"name": "CISA Advisories", "category": "authorities", "count": 0, "status": "ok"}, {"name": "CISA KEV", "category": "authorities", "count": 0, "status": "ok"}, {"name": "NVD", "category": "authorities", "count": 0, "status": "skipped"}, {"name": "Microsoft Security Response Center", "category": "vendor_portals", "count": 1, "status": "ok"}, {"name": "Google Security Blog", "category": "vendor_portals", "count": 0, "status": "ok"}, {"name": "Cisco Security Advisories", "category": "vendor_portals", "count": 0, "status": "skipped"}, {"name": "Palo Alto Networks", "category": "vendor_portals", "count": 0, "status": "skipped"}, {"name": "Fortinet", "category": "vendor_portals", "count": 0, "status": "skipped"}, {"name": "Malwarebytes Labs", "category": "vendor_portals", "count": 1, "status": "ok"}, {"name": "WatchTowr Labs", "category": "vendor_portals", "count": 0, "status": "ok"}, {"name": "Rapid7 Blog", "category": "vendor_portals", "count": 0, "status": "ok"}]</script>
+    <script>
+
+(function () {
+    "use strict";
+    var rows = document.getElementById("sources-rows");
+    var dataEl = document.getElementById("sources-data");
+    if (!rows || !dataEl) { return; }
+    var rendered = false;
+
+    // load() renders the build-time rows JSON (script#sources-data) once:
+    // NAME | CATEGORY | ARTICLES FROM THE POOL | FEED STATUS ("—" = unknown).
+    function load() {
+        if (rendered) { return; }
+        rendered = true;
+        var sources;
+        try { sources = JSON.parse(dataEl.textContent) || []; }
+        catch (e) { sources = []; }
+        var html = "";
+        sources.forEach(function (s) {
+            var cls = s.status === "ok" ? " sw-ok"
+                : (s.status === "error" ? " sw-error" : "");
+            html += '<div class="sw-row"><span class="sw-name">' + s.name + '</span>'
+                + '<span class="sw-cat">' + s.category + '</span>'
+                + '<span class="sw-count">' + s.count + '</span>'
+                + '<span class="sw-status' + cls + '">' + s.status + '</span></div>';
+        });
+        rows.innerHTML = html || '<div class="sw-row">no sources recorded</div>';
+    }
+
+    window.bwBindOverlay("sources-list-btn", "sources-widget-overlay",
+                         "sources-close", load);
+})();
+
+    </script>
+    <script>
+
+(function () {
+    "use strict";
+    var el = document.getElementById("generated-at");
+    if (!el) { return; }
+    var raw = el.getAttribute("data-generated-at");
+    if (!raw) { return; }
+    var when = new Date(raw);
+    if (isNaN(when.getTime())) { return; }
+    try {
+        var fmt = new Intl.DateTimeFormat(undefined, {
+            year: "numeric", month: "short", day: "2-digit",
+            hour: "2-digit", minute: "2-digit", timeZoneName: "short"
+        });
+        el.textContent = "Generated " + fmt.format(when);
+    } catch (e) { /* keep the UTC fallback text */ }
+})();
+
+    </script>
+    <!--/BRIEFING-WIDGET-->
+    <script>// JavaScript Document
+
+/*
+
+TemplateMo 596 Electric Xtra
+
+https://templatemo.com/tm-596-electric-xtra
+
+*/
+
+// Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                
+                // Randomly assign orange or blue color
+                if (Math.random() > 0.5) {
+                    particle.style.setProperty('--particle-color', '#00B2FF');
+                    const before = particle.style.getPropertyValue('--particle-color');
+                    particle.style.background = '#00B2FF';
+                }
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Active navigation highlighting
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-link');
+
+        function updateActiveNav() {
+            const scrollPosition = window.pageYOffset + 100;
+
+            sections.forEach((section, index) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    navItems.forEach(item => item.classList.remove('active'));
+                    const currentNav = document.querySelector(`.nav-link[href="#${section.id}"]`);
+                    if (currentNav) currentNav.classList.add('active');
+                }
+            });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            updateActiveNav();
+        });
+
+        // Initial active nav update
+        updateActiveNav();
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Feature tabs functionality
+        const tabs = document.querySelectorAll('.tab-item');
+        const panels = document.querySelectorAll('.content-panel');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Remove active class from all tabs and panels
+                tabs.forEach(t => t.classList.remove('active'));
+                panels.forEach(p => p.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding panel
+                tab.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Add your form submission logic here
+            alert('Message sent! We\'ll get back to you soon.');
+            this.reset();
+        });
+
+        // Initialize particles
+        createParticles();
+
+        // Text rotation with character animation
+        const textSets = document.querySelectorAll('.text-set');
+        let currentIndex = 0;
+        let isAnimating = false;
+
+        function wrapTextInSpans(element) {
+            const text = element.textContent;
+            element.innerHTML = text.split('').map((char, i) => 
+                `<span class="char" style="animation-delay: ${i * 0.05}s">${char === ' ' ? '&nbsp;' : char}</span>`
+            ).join('');
+        }
+
+        function animateTextIn(textSet) {
+            const glitchText = textSet.querySelector('.glitch-text');
+            const subtitle = textSet.querySelector('.subtitle');
+            
+            // Wrap text in spans for animation
+            wrapTextInSpans(glitchText);
+            
+            // Update data attribute for glitch effect
+            glitchText.setAttribute('data-text', glitchText.textContent);
+            
+            // Show subtitle after main text
+            setTimeout(() => {
+                subtitle.classList.add('visible');
+            }, 800);
+        }
+
+        function animateTextOut(textSet) {
+            const chars = textSet.querySelectorAll('.char');
+            const subtitle = textSet.querySelector('.subtitle');
+            
+            // Animate characters out
+            chars.forEach((char, i) => {
+                char.style.animationDelay = `${i * 0.02}s`;
+                char.classList.add('out');
+            });
+            
+            // Hide subtitle
+            subtitle.classList.remove('visible');
+        }
+
+        function rotateText() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            const currentSet = textSets[currentIndex];
+            const nextIndex = (currentIndex + 1) % textSets.length;
+            const nextSet = textSets[nextIndex];
+
+            // Animate out current text
+            animateTextOut(currentSet);
+
+            // After out animation, switch sets
+            setTimeout(() => {
+                currentSet.classList.remove('active');
+                nextSet.classList.add('active');
+                animateTextIn(nextSet);
+                
+                currentIndex = nextIndex;
+                isAnimating = false;
+            }, 600);
+        }
+
+        // Initialize first text set
+        textSets[0].classList.add('active');
+        animateTextIn(textSets[0]);
+
+        // Start rotation after initial display
+        setTimeout(() => {
+            setInterval(rotateText, 5000); // Change every 5 seconds
+        }, 4000);
+
+        // Add random glitch effect
+        setInterval(() => {
+            const glitchTexts = document.querySelectorAll('.glitch-text');
+            glitchTexts.forEach(text => {
+                if (Math.random() > 0.95) {
+                    text.style.animation = 'none';
+                    setTimeout(() => {
+                        text.style.animation = '';
+                    }, 200);
+                }
+            });
+        }, 3000);</script>
+</body>
+</html>
