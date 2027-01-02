@@ -1,8 +1,12 @@
 {
   "reports": [
     {
+      "date": "2027-01-02",
+      "url": "/securitynews/2027-01-02.html"
+    },
+    {
       "date": "2027-01-01",
-      "url": "/securitynews/2027-01-01.html"
+      "url": "/archive/2027-01-01.html"
     },
     {
       "date": "2026-12-31",
